@@ -24,7 +24,7 @@ body {
 }
 
 h1, h2, p { margin: 0; }
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
 /* L'application fait la largeur d'un téléphone, centrée sur ordinateur */
@@ -139,7 +139,16 @@ button, input { font: inherit; color: inherit; }
 
 .champ:focus { outline: none; border-color: var(--vert); }
 .champ.invalide { border-color: var(--rouge); }
+textarea.champ { resize: vertical; }
 .champ-court { max-width: 140px; }
+
+/* Formulaire de contact (fiche e3-4) */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
 .champ-quantite { max-width: 200px; font-size: 26px; font-weight: 700; }
 
 .etiquette { margin-bottom: -8px; color: var(--gris); font-size: 14px; }

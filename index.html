@@ -19,7 +19,8 @@
       </header>
 
       <main class="contenu">
-        <input id="recherche" class="champ" type="search" placeholder="Rechercher une recette…" aria-label="Rechercher une recette">
+        <label class="etiquette" for="recherche">Rechercher une recette</label>
+        <input id="recherche" class="champ" type="search" placeholder="Ex: tarte, Lausanne, rapide…">
 
         <label class="case">
           <input id="filtre-vegetarien" type="checkbox"> Végétarien seulement
@@ -29,6 +30,22 @@
         <section id="liste-cartes" class="cartes-grille">
           <!-- Les cartes seront injectées ici par app.js -->
         </section>
+
+        <!-- Mini-formulaire de contact (fiche e3-4) : envoi intercepté par app.js, sans rechargement -->
+        <form id="form-contact" class="encadre formulaire" novalidate>
+          <h2 class="sous-titre">Une idée de recette ? Écris-nous</h2>
+
+          <label class="etiquette" for="champ-nom">Votre nom</label>
+          <input id="champ-nom" class="champ" type="text" maxlength="60" required>
+          <p id="erreur-champ-nom" class="erreur" hidden>Indique ton nom.</p>
+
+          <label class="etiquette" for="champ-message">Votre message</label>
+          <textarea id="champ-message" class="champ" rows="4" required></textarea>
+          <p id="erreur-champ-message" class="erreur" hidden>Écris un message.</p>
+
+          <button class="bouton-contour" type="submit">Envoyer</button>
+          <p id="confirmation-contact" class="confirmation" role="status" hidden>✅ Merci, votre message a bien été enregistré.</p>
+        </form>
       </main>
 
       <footer class="actions">

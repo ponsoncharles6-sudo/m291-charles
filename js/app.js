@@ -164,7 +164,9 @@ function afficherListe() {
 
   const resultats = recettes.filter((recette) => {
     if (vegetarienSeulement && !recette.estVegetarien) return false;
+    // On cherche dans le titre, la commune, les tags et les ingrédients (fiche e3-4)
     const texte = (recette.titre + ' ' + (recette.commune || '') + ' ' +
+      (recette.tags || []).join(' ') + ' ' +
       recette.ingredients.map((i) => i.nom).join(' '));
     return simplifier(texte).includes(recherche);
   });
@@ -450,11 +452,38 @@ async function partagerMessagerie() {
 }
 
 
+// ---------- Formulaire de contact (fiche e3-4) ----------
+
+// submit + preventDefault() : on valide la saisie sans recharger la page
+function envoyerContact(event) {
+  event.preventDefault();
+
+  const champNom = document.getElementById('champ-nom');
+  const champMessage = document.getElementById('champ-message');
+  const nom = champNom.value.trim();
+  const message = champMessage.value.trim();
+
+  document.getElementById('erreur-champ-nom').hidden = nom.length > 0;
+  document.getElementById('erreur-champ-message').hidden = message.length > 0;
+  champNom.classList.toggle('invalide', nom.length === 0);
+  champMessage.classList.toggle('invalide', message.length === 0);
+
+  if (nom.length === 0 || message.length === 0) {
+    document.getElementById('confirmation-contact').hidden = true;
+    return;
+  }
+
+  document.getElementById('confirmation-contact').hidden = false;
+  event.target.reset();
+}
+
+
 // ---------- Branchement des boutons ----------
 
 document.getElementById('recherche').addEventListener('input', afficherListe);
 document.getElementById('filtre-vegetarien').addEventListener('change', afficherListe);
 document.getElementById('btn-nouvelle').addEventListener('click', nouvelleRecette);
+document.getElementById('form-contact').addEventListener('submit', envoyerContact);
 
 document.getElementById('btn-annuler').addEventListener('click', () => afficherEcran('ecran-liste'));
 document.getElementById('portions').addEventListener('input', mettreAJourCreation);
