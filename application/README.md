@@ -55,3 +55,15 @@ Trois mouvements utiles, tous entre 150 et 300 ms en `ease-out`, qui n'animent q
 **`prefers-reduced-motion`** : si « Réduire les animations » est activé dans le système, la media query `@media (prefers-reduced-motion: reduce)` coupe toutes les transitions et animations (critère WCAG 2.3.3). Le skeleton reste affiché mais ne pulse plus, et les cartes ne bougent plus au survol.
 
 Contre-épreuve : F12 → menu ⋮ → *More tools* → **Rendering** → *Emulate CSS media feature prefers-reduced-motion* → `reduce`, puis survoler les cartes : l'état change net, sans mouvement. Pour voir le skeleton : onglet Réseau → « Slow 3G », puis recharger.
+
+### Responsive : téléphone, tablette, PC
+
+Une seule page, qui s'adapte à la largeur de l'écran grâce à des media queries (fin de `style.css`) :
+
+| Écran | Largeur | Mise en page |
+|---|---|---|
+| Téléphone | moins de 700 px | une colonne de cartes, bouton du bas sur toute la largeur (pensé pour le pouce) |
+| Tablette | 700 à 1023 px | cartes sur 2 colonnes, bouton du bas aligné à droite |
+| PC | 1024 px et plus | grille de 3 colonnes ou plus ; création, fiche et partage centrés sur 800 px pour rester lisibles |
+
+L'élévation des cartes au survol n'est active qu'avec une souris (`@media (hover: hover)`), pour qu'une carte ne reste pas « levée » après un tap sur téléphone. Pour tester : F12 → icône téléphone/tablette (mode responsive) et changer la largeur.

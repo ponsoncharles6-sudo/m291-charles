@@ -363,14 +363,22 @@ textarea.champ { resize: vertical; }
   transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
 }
 
-.carte:hover,
 .carte:focus-visible {
   transform: translateY(-4px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
 }
 
 .carte .fleche { transition: transform 0.2s ease-out, color 0.2s ease-out; }
-.carte:hover .fleche { transform: translateX(3px); color: var(--vert); }
+
+/* Le survol n'existe qu'avec une souris : sur téléphone, la carte ne reste pas « levée » après un tap */
+@media (hover: hover) {
+  .carte:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  .carte:hover .fleche { transform: translateX(3px); color: var(--vert); }
+}
 
 .bouton:hover:not(:disabled) { background: #D7FF6E; }
 .bouton-contour:hover { background: rgba(198, 255, 61, 0.1); }
@@ -466,5 +474,60 @@ textarea.champ { resize: vertical; }
   .bouton-pointille:active,
   .option:active {
     transform: none;
+  }
+}
+
+/* =====================================================
+   Responsive : téléphone, tablette et PC
+   - Téléphone (< 700 px) : mise en page de base (1 colonne), rien ne change.
+   - Tablette (≥ 700 px)  : l'app s'élargit, les cartes passent sur 2 colonnes.
+   - PC (≥ 1024 px)       : grille de 3 colonnes ou plus, recherche et formulaire
+     sur une largeur lisible, boutons du bas alignés à droite (pas sur toute la largeur).
+   Les écrans de création, fiche et partage restent centrés sur 720 px :
+   au-delà, les lignes deviennent trop longues à lire.
+   ===================================================== */
+
+@media (min-width: 700px) {
+  .app { max-width: 900px; }
+
+  .entete,
+  .contenu,
+  .actions { padding-left: 32px; padding-right: 32px; }
+
+  .cartes-grille { grid-template-columns: repeat(2, 1fr); }
+  .carte { align-items: stretch; }
+  .carte .fleche { align-self: center; }
+
+  /* Boutons du bas : largeur naturelle, alignés à droite */
+  .actions { display: flex; justify-content: flex-end; }
+  .actions .bouton,
+  .actions .bouton-contour { width: auto; min-width: 280px; padding: 0 32px; }
+}
+
+@media (min-width: 1024px) {
+  body { background: var(--fond); }
+  .app { max-width: 1240px; }
+
+  .entete { padding-top: 22px; padding-bottom: 22px; }
+  .entete h1 { font-size: 28px; }
+  .contenu { padding: 32px 40px; gap: 16px; }
+  .entete, .actions { padding-left: 40px; padding-right: 40px; }
+
+  /* Écran liste : grille de cartes qui remplit la largeur */
+  .cartes-grille { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  #recherche { max-width: 560px; }
+  .formulaire { max-width: 640px; }
+
+  /* Écrans de lecture et de saisie : colonne centrée et lisible */
+  #ecran-creation .contenu,
+  #ecran-ingredient .contenu,
+  #ecran-fiche .contenu,
+  #ecran-partage .contenu,
+  #ecran-creation .actions,
+  #ecran-fiche .actions,
+  #ecran-partage .actions {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
   }
 }
