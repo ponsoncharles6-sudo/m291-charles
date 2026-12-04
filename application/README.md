@@ -36,3 +36,7 @@ Pour tester : remplacer temporairement `data.json` par `[]` (vide), changer le c
 - **Formulaire de contact** (`#form-contact`, sous la liste) : l'écouteur `submit` appelle `event.preventDefault()`, donc la page ne se recharge pas. Si un champ est vide, un message rouge s'affiche sous ce champ ; sinon la confirmation « Merci, votre message a bien été enregistré » apparaît et le formulaire est vidé. Aucun message n'est réellement envoyé (pas de serveur).
 
 Contre-épreuve : taper `tar` (seules les tartes restent), taper `xyz999` (message vide, aucune erreur en console), effacer (toute la liste revient), cliquer « Envoyer » (pas de rechargement).
+
+### Anti-rebond sur la recherche (fiche S12-AV1, parcours avancé)
+
+`exercices/s12/debounce.js` contient la fonction générique `debounce(action, attenteMs)` : chaque frappe annule le minuteur précédent (`clearTimeout`) et en relance un (`setTimeout`). Le filtre ne s'exécute donc qu'une fois, **300 ms après la dernière frappe**, au lieu d'une fois par lettre. Le fichier est chargé dans `index.html` avant `js/app.js`, qui l'applique sur la recherche de recettes et sur la recherche d'ingrédients.

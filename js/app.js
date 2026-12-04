@@ -480,7 +480,9 @@ function envoyerContact(event) {
 
 // ---------- Branchement des boutons ----------
 
-document.getElementById('recherche').addEventListener('input', afficherListe);
+// Anti-rebond (fiche S12-AV1) : le filtre attend 300 ms après la dernière frappe
+const ATTENTE_RECHERCHE_MS = 300;
+document.getElementById('recherche').addEventListener('input', debounce(afficherListe, ATTENTE_RECHERCHE_MS));
 document.getElementById('filtre-vegetarien').addEventListener('change', afficherListe);
 document.getElementById('btn-nouvelle').addEventListener('click', nouvelleRecette);
 document.getElementById('form-contact').addEventListener('submit', envoyerContact);
@@ -491,7 +493,7 @@ document.getElementById('btn-ajouter').addEventListener('click', ouvrirSelecteur
 document.getElementById('btn-enregistrer').addEventListener('click', enregistrer);
 
 document.getElementById('btn-retour-ingredient').addEventListener('click', retourSelecteur);
-document.getElementById('recherche-ingredient').addEventListener('input', afficherChoix);
+document.getElementById('recherche-ingredient').addEventListener('input', debounce(afficherChoix, ATTENTE_RECHERCHE_MS));
 document.getElementById('quantite').addEventListener('input', apercuQuantite);
 document.getElementById('quantite').addEventListener('keydown', (e) => { if (e.key === 'Enter') validerQuantite(); });
 document.getElementById('btn-valider').addEventListener('click', validerQuantite);
