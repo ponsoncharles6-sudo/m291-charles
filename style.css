@@ -336,3 +336,74 @@ textarea.champ { resize: vertical; }
 
 /* Les chiffres gardent la même largeur : les totaux ne « sautent » pas */
 .kcal, .detail, .totaux, .resultat-chiffre, .apercu-kcal { font-variant-numeric: tabular-nums; }
+
+/* =====================================================
+   Micro-interactions (s13 · atelier e3-5)
+   Règles : 150–300 ms, ease-out, on anime seulement transform et opacity
+   (+ couleurs de bordure/fond, légères). Chaque mouvement sert la personne :
+   1. Hover bouton / carte  → « je suis cliquable »
+   2. Fondu des cartes      → la liste n'apparaît pas d'un coup après le fetch ou le filtre
+   3. Feedback clic         → « c'est pris en compte » (bouton enfoncé, confirmation, filtre actif)
+   ===================================================== */
+
+/* Transitions douces sur les boutons, cartes et champs */
+.bouton,
+.bouton-contour,
+.bouton-pointille,
+.retour,
+.option,
+.supprimer,
+.lien-danger {
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out,
+              color 0.2s ease-out, transform 0.15s ease-out;
+}
+
+.champ,
+.ligne {
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
+}
+
+/* 1. Hover : élévation de la carte (translateY + ombre un peu plus forte) */
+.carte {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.carte:hover,
+.carte:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+}
+
+.carte .fleche { transition: transform 0.2s ease-out, color 0.2s ease-out; }
+.carte:hover .fleche { transform: translateX(3px); color: var(--vert); }
+
+.bouton:hover:not(:disabled) { background: #D7FF6E; }
+.bouton-contour:hover { background: rgba(198, 255, 61, 0.1); }
+.bouton-pointille:hover { background: rgba(198, 255, 61, 0.08); }
+
+/* 3. Feedback clic : le bouton s'enfonce légèrement */
+.bouton:active:not(:disabled),
+.bouton-contour:active,
+.bouton-pointille:active,
+.option:active,
+.carte:active {
+  transform: scale(0.97);
+}
+
+/* 3. Feedback « filtre actif » : la case cochée passe en vert */
+.case { transition: color 0.2s ease-out; }
+.case:has(input:checked) { color: var(--vert); font-weight: 700; }
+
+/* 2. Fondu des cartes et des messages qui apparaissent */
+@keyframes apparition {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.carte,
+.etat-vide,
+.etat-erreur,
+.confirmation {
+  animation: apparition 0.3s ease-out;
+}
