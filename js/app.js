@@ -99,7 +99,13 @@ async function chargerRecettes() {
   // État 1 — Chargement (Loading)
   etatDonnees = 'chargement';
   document.getElementById('compteur').textContent = '';
-  conteneur.innerHTML = "<p class='etat-chargement'>Chargement des recettes en cours...</p>";
+  // Skeleton (s13) : des cartes grises qui pulsent à la place du texte « Chargement… ».
+  // Le texte reste lisible par les lecteurs d'écran (classe lecteur-ecran).
+  conteneur.innerHTML = `
+    <div class='etat-chargement' role='status'>
+      <span class='lecteur-ecran'>Chargement des recettes en cours...</span>
+      ${"<div class='skeleton-carte' aria-hidden='true'><span class='skeleton-ligne'></span><span class='skeleton-ligne courte'></span></div>".repeat(4)}
+    </div>`;
 
   try {
     const reponse = await fetch('./data.json');

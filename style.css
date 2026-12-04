@@ -204,7 +204,6 @@ textarea.champ { resize: vertical; }
 }
 
 /* Les 4 états de la liste (fiche e3-3) */
-.etat-chargement,
 .etat-vide,
 .etat-erreur {
   padding: 24px;
@@ -212,7 +211,6 @@ textarea.champ { resize: vertical; }
   text-align: center;
 }
 
-.etat-chargement { color: var(--gris); border: 1px solid var(--bord); }
 .etat-vide { color: var(--gris); border: 1px dashed var(--bord); }
 
 .etat-erreur {
@@ -226,10 +224,6 @@ textarea.champ { resize: vertical; }
 
 .etat-erreur strong { color: var(--rouge); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .etat-chargement { animation: pulsation 1.2s ease-in-out infinite; }
-  @keyframes pulsation { 50% { opacity: 0.5; } }
-}
 
 /* Ligne d'ingrédient (création, sélecteur, fiche) */
 .ligne {
@@ -406,4 +400,71 @@ textarea.champ { resize: vertical; }
 .etat-erreur,
 .confirmation {
   animation: apparition 0.3s ease-out;
+}
+
+/* =====================================================
+   Skeleton (s13, bonus) : « ça charge, ce n'est pas cassé »
+   Des cartes grises de la taille des vraies cartes, dont l'opacité va et vient.
+   ===================================================== */
+.etat-chargement { display: grid; gap: 10px; }
+
+.skeleton-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 92px;
+  padding: 16px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--carte);
+  animation: pulsation 1.2s ease-in-out infinite;
+}
+
+.skeleton-ligne {
+  display: block;
+  width: 70%;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--bord);
+}
+
+.skeleton-ligne.courte { width: 40%; }
+
+@keyframes pulsation {
+  50% { opacity: 0.45; }
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.lecteur-ecran {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* =====================================================
+   Règle obligatoire d'accessibilité (WCAG 2.3.3)
+   Si la personne a activé « Réduire les animations » dans son système,
+   plus aucune transition ni animation : les changements d'état sont nets.
+   Le skeleton reste visible, mais immobile.
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .carte:hover,
+  .carte:focus-visible,
+  .carte:active,
+  .bouton:active,
+  .bouton-contour:active,
+  .bouton-pointille:active,
+  .option:active {
+    transform: none;
+  }
 }
